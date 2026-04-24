@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entrepreneurship Competitions — Grade 9, India</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #16161f;
+  --surface: #1c1c28;
+  --surface2: #22222f;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #f0f0f5;
+  --muted: #8888a0;
+  --dim: #55556a;
+
+  --orange: #ff6b35;
+  --orange-dim: rgba(255,107,53,0.12);
+  --orange-border: rgba(255,107,53,0.3);
+  --amber: #ffb347;
+  --amber-dim: rgba(255,179,71,0.1);
+  --green: #4ade80;
+  --green-dim: rgba(74,222,128,0.1);
+  --green-border: rgba(74,222,128,0.25);
+  --blue: #60a5fa;
+  --blue-dim: rgba(96,165,250,0.1);
+  --blue-border: rgba(96,165,250,0.25);
+  --pink: #f472b6;
+  --pink-dim: rgba(244,114,182,0.1);
+  --pink-border: rgba(244,114,182,0.25);
+  --violet: #a78bfa;
+  --violet-dim: rgba(167,139,250,0.1);
+  --violet-border: rgba(167,139,250,0.25);
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45,212,191,0.1);
+  --teal-border: rgba(45,212,191,0.25);
+  --red: #f87171;
+  --red-dim: rgba(248,113,113,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  font-stretch: normal;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* HERO */
+.hero {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  padding: 48px 32px 36px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; right: -80px;
+  width: 360px; height: 360px;
+  background: radial-gradient(circle, rgba(255,107,53,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 30%;
+  width: 300px; height: 200px;
+  background: radial-gradient(circle, rgba(96,165,250,0.07) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  font-stretch: normal;
+}
+.hero h1 span { color: var(--orange); }
+.stats-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+}
+.stat-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  font-stretch: normal;
+}
+.stat-num span { color: var(--orange); }
+.stat-label { font-size: 12px; color: var(--muted); }
+
+/* MAIN LAYOUT */
+.main { display: flex; gap: 0; min-height: calc(100vh - 220px); }
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  flex-shrink: 0;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  padding: 20px 0;
+  position: sticky;
+  top: 0;
+  height: calc(100vh - 220px);
+  overflow-y: auto;
+}
+.sidebar-section { margin-bottom: 24px; }
+.sidebar-title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  padding: 0 16px;
+  margin-bottom: 6px;
+}
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 16px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.15s;
+  border-left: 2px solid transparent;
+}
+.filter-btn:hover { background: var(--surface); color: var(--text); }
+.filter-btn.active { color: var(--orange); background: var(--orange-dim); border-left-color: var(--orange); }
+.filter-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.count-badge {
+  margin-left: auto;
+  background: var(--surface2);
+  color: var(--dim);
+  font-size: 10px;
+  padding: 2px 6px;
+  border-radius: 8px;
+}
+.filter-btn.active .count-badge { background: var(--orange-dim); color: var(--orange); }
+
+/* CONTENT */
+.content { flex: 1; padding: 24px; overflow-y: auto; }
+
+/* SEARCH & SORT */
+.toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-wrap {
+  flex: 1;
+  min-width: 200px;
+  position: relative;
+}
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dim);
+  font-size: 14px;
+}
+.search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 9px 12px 9px 36px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.search-input::placeholder { color: var(--dim); }
+.search-input:focus { border-color: var(--border2); }
+
+.sort-select {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 9px 12px;
+  outline: none;
+  cursor: pointer;
+}
+.sort-select option { background: var(--bg2); }
+
+.results-count {
+  font-size: 12px;
+  color: var(--dim);
+  margin-bottom: 16px;
+}
+.results-count b { color: var(--text); font-weight: 500; }
+
+/* TIER DIVIDERS */
+.tier-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 24px 0 14px;
+}
+.tier-divider:first-of-type { margin-top: 0; }
+.tier-pip { width: 12px; height: 12px; border-radius: 3px; flex-shrink: 0; }
+.tier-label { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; font-stretch: normal; }
+.tier-desc { font-size: 11px; color: var(--dim); }
+.tier-line { flex: 1; height: 1px; background: var(--border); }
+
+/* CARDS */
+.comp-grid { display: flex; flex-direction: column; gap: 10px; }
+
+.comp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s, transform 0.15s;
+  cursor: pointer;
+}
+.comp-card:hover { border-color: var(--border2); transform: translateY(-1px); }
+.comp-card.expanded { border-color: var(--border2); }
+
+.card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 18px;
+}
+.card-icon {
+  width: 42px; height: 42px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-family: 'Syne', sans-serif;
+}
+.card-main { flex: 1; min-width: 0; }
+.card-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 2px;
+  line-height: 1.3;
+  font-stretch: normal;
+}
+.card-org { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.card-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+.tag-global { background: var(--blue-dim); color: var(--blue); border: 1px solid var(--blue-border); }
+.tag-india { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
+.tag-online { background: var(--violet-dim); color: var(--violet); border: 1px solid var(--violet-border); }
+.tag-elite { background: var(--amber-dim); color: var(--amber); }
+.tag-cash { background: var(--green-dim); color: var(--green); }
+.tag-free { background: var(--teal-dim); color: var(--teal); border: 1px solid var(--teal-border); }
+.tag-hackathon { background: var(--pink-dim); color: var(--pink); border: 1px solid var(--pink-border); }
+.tag-iit { background: rgba(255,107,53,0.15); color: var(--orange); border: 1px solid var(--orange-border); }
+
+.card-right { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+.prize-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface2);
+  color: var(--amber);
+  white-space: nowrap;
+}
+.expand-btn {
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--dim);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+.comp-card.expanded .expand-btn { transform: rotate(90deg); color: var(--orange); border-color: var(--orange-border); }
+
+/* QUICK METRICS */
+.quick-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--border);
+  margin: 0 18px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.metric {
+  background: var(--bg3);
+  padding: 10px 12px;
+}
+.metric-label { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 3px; }
+.metric-value { font-size: 13px; font-weight: 500; color: var(--text); }
+
+/* EXPANDED DETAIL */
+.card-detail {
+  display: none;
+  padding: 0 18px 18px;
+}
+.comp-card.expanded .card-detail { display: block; }
+.detail-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 14px 0;
+  padding: 14px;
+  background: var(--bg3);
+  border-radius: 10px;
+  border-left: 3px solid var(--orange);
+}
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.detail-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.detail-item-label { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 4px; }
+.detail-item-value { font-size: 13px; color: var(--text); font-weight: 500; }
+.detail-item-value.highlight { color: var(--orange); }
+.detail-item-value.green { color: var(--green); }
+.detail-item-value.blue { color: var(--blue); }
+.detail-item-value.pink { color: var(--pink); }
+
+/* TOPICS */
+.topics-label { font-size: 10px; color: var(--dim); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+.topics-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.topic-chip {
+  font-size: 11px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  background: var(--surface2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+}
+
+/* DEADLINE BAR */
+.deadline-bar {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.deadline-label { font-size: 11px; color: var(--dim); }
+.deadline-value { font-size: 13px; font-weight: 600; }
+.deadline-value.urgent { color: var(--red); }
+.deadline-value.normal { color: var(--amber); }
+.deadline-value.open { color: var(--green); }
+
+/* LINK */
+.visit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--orange);
+  color: #fff;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 9px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: opacity 0.15s;
+}
+.visit-link:hover { opacity: 0.85; }
+.visit-link-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  margin-left: 8px;
+  transition: all 0.15s;
+}
+.visit-link-ghost:hover { color: var(--text); border-color: var(--border2); }
+
+/* EMPTY */
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--dim);
+}
+.empty-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 6px; color: var(--muted); }
+
+/* TOOLTIP SCROLL */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 2px; }
+
+/* RESPONSIVE */
+@media (max-width: 700px) {
+  .main { flex-direction: column; }
+  .sidebar { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); padding: 12px 0; overflow-x: auto; display: flex; flex-direction: row; }
+  .sidebar-section { margin-bottom: 0; white-space: nowrap; }
+  .filter-btn { display: inline-flex; width: auto; border-left: none; border-bottom: 2px solid transparent; }
+  .filter-btn.active { border-left-color: transparent; border-bottom-color: var(--orange); }
+  .quick-metrics { grid-template-columns: repeat(2, 1fr); }
+  .detail-grid { grid-template-columns: 1fr; }
+}
+
+.fade-in { animation: fadeUp 0.3s ease both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>Business & Entrepreneurship <span>Competition Guide 2025–26</span></h1>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">18<span>+</span></span><span class="stat-label">Competitions</span></div>
+    <div class="stat"><span class="stat-num">6<span></span></span><span class="stat-label">India-specific</span></div>
+    <div class="stat"><span class="stat-num">₹1L<span>+</span></span><span class="stat-label">Prize pools (INR)</span></div>
+    <div class="stat"><span class="stat-num">146<span></span></span><span class="stat-label">Countries participate</span></div>
+  </div>
+</div>
+
+<div class="main">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-title">Filter by</div>
+      <button class="filter-btn active" data-filter="all">
+        <span class="filter-dot" style="background:#ff6b35"></span> All Competitions
+        <span class="count-badge" id="cnt-all">18</span>
+      </button>
+      <button class="filter-btn" data-filter="india">
+        <span class="filter-dot" style="background:#4ade80"></span> India / India-open
+        <span class="count-badge" id="cnt-india"></span>
+      </button>
+      <button class="filter-btn" data-filter="global">
+        <span class="filter-dot" style="background:#60a5fa"></span> Global
+        <span class="count-badge" id="cnt-global"></span>
+      </button>
+      <button class="filter-btn" data-filter="online">
+        <span class="filter-dot" style="background:#a78bfa"></span> Fully Online
+        <span class="count-badge" id="cnt-online"></span>
+      </button>
+      <button class="filter-btn" data-filter="free">
+        <span class="filter-dot" style="background:#2dd4bf"></span> Free to Enter
+        <span class="count-badge" id="cnt-free"></span>
+      </button>
+      <button class="filter-btn" data-filter="hackathon">
+        <span class="filter-dot" style="background:#f472b6"></span> Hackathons
+        <span class="count-badge" id="cnt-hackathon"></span>
+      </button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-title">By tier</div>
+      <button class="filter-btn" data-filter="elite">
+        <span class="filter-dot" style="background:#ffb347"></span> Elite
+        <span class="count-badge" id="cnt-elite"></span>
+      </button>
+      <button class="filter-btn" data-filter="midtier">
+        <span class="filter-dot" style="background:#60a5fa"></span> Mid-tier
+        <span class="count-badge" id="cnt-midtier"></span>
+      </button>
+      <button class="filter-btn" data-filter="entry">
+        <span class="filter-dot" style="background:#4ade80"></span> Entry-level
+        <span class="count-badge" id="cnt-entry"></span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">🔍</span>
+        <input class="search-input" id="search" type="text" placeholder="Search competitions, topics, organizations...">
+      </div>
+      <select class="sort-select" id="sort-by">
+        <option value="tier">Sort: Tier (Elite first)</option>
+        <option value="deadline">Sort: Deadline (Soonest)</option>
+        <option value="prize">Sort: Prize</option>
+        <option value="az">Sort: A–Z</option>
+      </select>
+    </div>
+
+    <div class="results-count" id="results-count"></div>
+    <div id="comp-list"></div>
+  </div>
+</div>
+
+<script>
+const competitions = [
+  {
+    id: 1, tier: "elite", emoji: "🏛️",
+    color: "#ffb347", colorDim: "rgba(255,179,71,0.15)",
+    name: "TiE Young Entrepreneurs (TYE Global)",
+    org: "The Indus Entrepreneurs (TiE) — Global + Strong India Chapters",
+    tags: ["global","india","elite","online"],
+    prize: "Investment + Mentorship",
+    cost: "Free (chapter-based)",
+    format: "10-week program + pitch finals",
+    eligibility: "High school students (Grades 9–12)",
+    team: "Individual or team",
+    deadline: "Varies by chapter (typically Sep–Nov)",
+    registrationOpen: "August 2025",
+    topics: ["Business Model","Product Development","Market Research","Pitch Deck","Social Impact","Revenue Strategy"],
+    description: "One of the most prestigious youth entrepreneurship programs in India and globally, run by TiE — the world's largest entrepreneur network. Students join their local TiE chapter (Delhi, Mumbai, Bengaluru, Hyderabad, Pune, Chennai all have strong chapters), go through 10 weeks of workshops and mentoring, then compete at chapter finals. Top teams reach TYE Global Finals where they face international competition. Many past TYE participants have received real investment and incubation. As a Grade 9 student in India, this is your #1 target.",
+    url: "https://tie.org/tye/"
+  },
+  {
+    id: 2, tier: "elite", emoji: "🌊",
+    color: "#60a5fa", colorDim: "rgba(96,165,250,0.15)",
+    name: "Youth Co:Lab National Innovation Challenge — India",
+    org: "UNDP + Atal Innovation Mission (NITI Aayog) + Citi Foundation + T-Hub",
+    tags: ["india","elite","online"],
+    prize: "Seed Capital + Mentorship + Incubation",
+    cost: "Free",
+    format: "Application → Virtual bootcamp → Finals",
+    eligibility: "Youth-led startups / innovators, India",
+    team: "Teams (any size)",
+    deadline: "March 20, 2026 (midnight)",
+    registrationOpen: "January 2026",
+    topics: ["Sustainable Textiles & Fashion","Circular Economy","Sustainable Food Systems","Water Conservation","SDG Innovation","Social Enterprise"],
+    description: "India's most prestigious youth entrepreneurship challenge, backed by UNDP, Government of India's Atal Innovation Mission, and Citi Foundation. The 2026 edition focuses on Responsible Consumption — specifically sustainable textiles, circular economy, and sustainable food & water. Winners receive seed grants, are paired with mentors and investors, and get incubation support through T-Hub (world's largest startup hub). This is a government-recognised competition that looks exceptional on a student profile. Even participating places you in an elite cohort.",
+    url: "https://aim.gov.in/youthcolab.php"
+  },
+  {
+    id: 3, tier: "elite", emoji: "🔴",
+    color: "#f472b6", colorDim: "rgba(244,114,182,0.15)",
+    name: "National Road Safety Hackathon 2026",
+    org: "IIT Madras — CoERS (Centre of Excellence for Road Safety)",
+    tags: ["india","elite","hackathon","free","online"],
+    prize: "Cash prizes + IIT Madras recognition",
+    cost: "Free",
+    format: "Idea submission → Solution development → Evaluation",
+    eligibility: "Open to all — individuals or teams, no age restriction",
+    team: "Individual or any size team — no limit",
+    deadline: "May 31, 2026 (registration + submission)",
+    registrationOpen: "April 10, 2026",
+    topics: ["Road Safety Technology","AI & Computer Vision","IoT & Smart Infrastructure","Data Analytics for Accidents","Pedestrian Safety","Driver Behaviour","Emergency Response","Urban Mobility"],
+    description: "Organised by IIT Madras's Centre of Excellence for Road Safety (CoERS), this is a national-level hackathon open to everyone — no team size restriction, no age cap, fully free to participate. Teams develop innovative solutions to India's road safety challenges using technology, data, or policy ideas. As an IIT Madras initiative, this carries significant institutional prestige and looks outstanding on college applications. Registrations open April 10, 2026 and close May 31, 2026 (same day as submission deadline). A Grade 9 student founding a team on this will stand apart from all peers.",
+    url: "https://coers.iitm.ac.in/event/national-road-safety-hackathon-2026/"
+  },
+  {
+    id: 4, tier: "elite", emoji: "📈",
+    color: "#ffb347", colorDim: "rgba(255,179,71,0.15)",
+    name: "Wharton Global High School Investment Competition",
+    org: "Wharton School, University of Pennsylvania",
+    tags: ["global","elite","online","free"],
+    prize: "Recognition + Wharton certificate",
+    cost: "Free",
+    format: "Virtual portfolio simulation",
+    eligibility: "Grades 9–12, teams of 4–7 with a teacher",
+    team: "4–7 students + 1 teacher",
+    deadline: "October–March (academic year)",
+    registrationOpen: "September 2025",
+    topics: ["Investment Strategy","Portfolio Management","Risk Management","Company Analysis","Financial Literacy","Stock Market"],
+    description: "Highly regarded globally, this free competition gives Grade 9–12 students a chance to manage a hypothetical $100,000 portfolio using the Wharton Investment Simulator (WInS). Teams of 4–7 students work with a teacher. Winners are judged on quality of investment thinking and strategy — not just returns. Being a Wharton-recognised participant looks exceptional for future college applications. Open to Indian students with a registered teacher.",
+    url: "https://globalyouth.wharton.upenn.edu"
+  },
+  {
+    id: 5, tier: "elite", emoji: "🏆",
+    color: "#a78bfa", colorDim: "rgba(167,139,250,0.15)",
+    name: "Harvard Crimson Business Competition",
+    org: "The Harvard Crimson — Harvard University",
+    tags: ["global","elite","online","free"],
+    prize: "Harvard Finals invitation + Global recognition",
+    cost: "Free",
+    format: "Business plan → Presentation → Harvard campus finals",
+    eligibility: "Any high school student globally — individual or team of 3–8",
+    team: "Individual or 3–8 students",
+    deadline: "Winter cycle: Jan; Summer cycle: June",
+    registrationOpen: "Nov 2025 (Winter) / Apr 2026 (Summer)",
+    topics: ["Business Innovation","Climate & Sustainability","Global Health","Education Technology","Social Enterprise","FinTech"],
+    description: "A globally recognised competition organised by Harvard's student newspaper, The Harvard Crimson. Teams choose from 6 global challenge themes, conduct market research, and build a full business plan. Top teams advance to a championship round held at Harvard University's campus in Boston. Having 'Harvard Crimson Business Competition finalist' on your profile as a Grade 9 student is extraordinary. Two annual cycles — Winter and Summer — so you can try twice per year.",
+    url: "https://harvardcrimsonbusiness.com"
+  },
+  {
+    id: 6, tier: "elite", emoji: "💡",
+    color: "#f472b6", colorDim: "rgba(244,114,182,0.15)",
+    name: "Hult Prize",
+    org: "Hult International Business School",
+    tags: ["global","elite","online"],
+    prize: "$1 million seed funding (global winner)",
+    cost: "Free",
+    format: "School → Regional → Global Finals",
+    eligibility: "Ages 16+ including high school students",
+    team: "Teams of 4",
+    deadline: "Typically October–January",
+    registrationOpen: "September 2025",
+    topics: ["Food Security","Water Access","Energy","Education","Economic Opportunity","SDGs","Social Enterprise"],
+    description: "Called the 'Nobel Prize for Students', the Hult Prize awards $1 million in seed funding to the global winning social enterprise. Teams of 4 build a business solving one of the world's biggest problems. Competitions start at campus/school level, advance through regional events, and culminate in a Global Summit. Even reaching the regional level as a high school student is a standout achievement. Indian chapters are active in many cities.",
+    url: "https://www.hultprize.org"
+  },
+  {
+    id: 7, tier: "elite", emoji: "🎓",
+    color: "#2dd4bf", colorDim: "rgba(45,212,191,0.15)",
+    name: "NFTE World Youth Entrepreneurship Challenge",
+    org: "Network for Teaching Entrepreneurship (NFTE)",
+    tags: ["global","elite"],
+    prize: "Seed capital + 3-day global event",
+    cost: "Through NFTE programs",
+    format: "School pitch → Regional → National → World Finals (NYC)",
+    eligibility: "NFTE program participants, ages 11–18",
+    team: "Individual (builds up from school pitches)",
+    deadline: "Regional: May–June; Nationals: October",
+    registrationOpen: "Through school enrollment",
+    topics: ["Business Plan","Revenue Model","Customer Segment","Pitch Deck","Social Impact","Sustainability"],
+    description: "The world championship of youth entrepreneurship. Students start by pitching at their school or local NFTE program, advance through regional competitions, and the very best compete at the World Finals in New York City. Winners receive seed capital. The journey itself — local to national — is a multi-month experience that sharpens pitching, business thinking, and resilience. Indian students can access NFTE through partner schools.",
+    url: "https://nfte.com/compete/"
+  },
+  {
+    id: 8, tier: "midtier", emoji: "🔬",
+    color: "#60a5fa", colorDim: "rgba(96,165,250,0.15)",
+    name: "Conrad Challenge",
+    org: "Conrad Foundation (Named after NASA Astronaut Pete Conrad)",
+    tags: ["global","online","free"],
+    prize: "$1,000–$10,000+",
+    cost: "Free",
+    format: "Business plan + prototype pitch",
+    eligibility: "Ages 13–18, teams of 2–5",
+    team: "2–5 students",
+    deadline: "January (submission); April (finals)",
+    registrationOpen: "September 2025",
+    topics: ["Aerospace & Aviation","Energy & Environment","Health & Nutrition","Technology & Society","Cyber-Technology & Security"],
+    description: "Teams develop science and technology-based business innovations in 5 defined themes. The Conrad Challenge sits at the intersection of STEM and entrepreneurship — you need a real tech innovation + a business plan around it. Great for students interested in engineering + business. Indian students are eligible and have competed in past years. Winners present to industry leaders and NASA-affiliated judges.",
+    url: "https://conradchallenge.org"
+  },
+  {
+    id: 9, tier: "midtier", emoji: "🌍",
+    color: "#a78bfa", colorDim: "rgba(167,139,250,0.15)",
+    name: "Global Youth Entrepreneurship Challenge (GYEC)",
+    org: "Center for Entrepreneurship Development (Japan-based, Global)",
+    tags: ["global","online","free"],
+    prize: "Trophy + Certificate + Country representation",
+    cost: "Free",
+    format: "12-hour same-day sprint — document + video",
+    eligibility: "Ages 14–18, teams of 3–8 with a teacher/mentor",
+    team: "3–8 students + 1 teacher",
+    deadline: "Preliminary: May 16, 2026 | Final: June 20, 2026",
+    registrationOpen: "Closed April 20, 2026 (check 2027 edition next)",
+    topics: ["Environmental Sustainability","Social Welfare","Education Innovation","Climate Change","Poverty Reduction","SDG-linked business ideas"],
+    description: "A unique 12-hour business sprint — the challenge prompt is revealed at 8 AM and teams must submit a 2-page business solution + 3-minute video presentation within the day. Teams that win their national round represent their country at the global finals. 600+ students across 83+ teams have participated. Tests rapid ideation, teamwork under pressure, and communication skills. Highly recommended as a first international competition for Grade 9 students.",
+    url: "https://entreplanet.org/GYEC/"
+  },
+  {
+    id: 10, tier: "midtier", emoji: "🏅",
+    color: "#f472b6", colorDim: "rgba(244,114,182,0.15)",
+    name: "Genius Olympiad — Business & Entrepreneurship",
+    org: "Rochester Institute of Technology (RIT), New York",
+    tags: ["global","elite"],
+    prize: "Trophies + International recognition + RIT exposure",
+    cost: "$65 application fee",
+    format: "Online submission → In-person finals at RIT, New York",
+    eligibility: "Grades 8–12, teams of up to 2 students",
+    team: "1–2 students",
+    deadline: "March 1, 2026 (international: April 16, 2026) | Finals: June 8–12, 2026",
+    registrationOpen: "October 2025",
+    topics: ["Sustainable Product Innovation","Green Technology","Environmental Business","Science + Business","Social Responsibility","Tech Entrepreneurship"],
+    description: "Held at the Rochester Institute of Technology in New York, Genius Olympiad focuses on sustainability, innovation, and impact. The Entrepreneurship category requires a business plan backed by a real scientific or technological innovation. Finalists travel to RIT for live presentations with Q&A from industry judges. Strong academic prestige and a clear pathway to international exposure. Indian students can apply — the international deadline extends to April 16, 2026.",
+    url: "https://geniusolympiad.org"
+  },
+  {
+    id: 11, tier: "midtier", emoji: "🤝",
+    color: "#4ade80", colorDim: "rgba(74,222,128,0.15)",
+    name: "SAGE (Students for the Advancement of Global Entrepreneurship)",
+    org: "SAGE Global",
+    tags: ["global","online","free"],
+    prize: "SAGE World Cup representation",
+    cost: "Free (through affiliate)",
+    format: "Run a real business → Annual report → Live presentation → SAGE World Cup",
+    eligibility: "Grades 9–12, teams of 3+ with adult advisor",
+    team: "3+ students + adult advisor",
+    deadline: "National rounds: April–June; World Cup: varies",
+    registrationOpen: "August 2025",
+    topics: ["Real Business Operations","Social Responsibility","Socially Responsible Business","Social Enterprise","Community Impact","Financial Reporting"],
+    description: "Unlike most competitions where you pitch a hypothetical idea, SAGE requires you to actually launch and operate a real business or social enterprise. Teams produce annual reports and present live. Top national teams advance to the SAGE World Cup — an international event. The real-world experience is unmatched for building credibility and entrepreneurial identity. Indian students have participated via global affiliates.",
+    url: "https://sageglobal.org"
+  },
+  {
+    id: 12, tier: "midtier", emoji: "🔧",
+    color: "#ff6b35", colorDim: "rgba(255,107,53,0.15)",
+    name: "AIM Tinkerpreneur Program",
+    org: "Atal Innovation Mission (AIM), NITI Aayog — Government of India",
+    tags: ["india","free"],
+    prize: "National recognition + Funding for top schools",
+    cost: "Free (ATL-based)",
+    format: "Prototype build + Pitch → National evaluation",
+    eligibility: "Classes 6–12, schools with Atal Tinkering Labs",
+    team: "School team (ATL-based)",
+    deadline: "Annual — check AIM website for 2026 dates",
+    registrationOpen: "Through your school's ATL",
+    topics: ["Technology Prototyping","Hardware Innovation","AI & ML","IoT Solutions","Social Problem-Solving","Engineering + Business"],
+    description: "India's national school innovation program run by the Government of India's Atal Innovation Mission. If your school has an Atal Tinkering Lab (ATL), this is free to participate. Students build actual prototypes and develop an entrepreneurial pitch around them. Tinkerpreneur 2025 Top 100 results were recently announced — the competition is very active. Top participants receive national recognition and schools receive funding. Check if your school has an ATL at aim.gov.in.",
+    url: "https://aim.gov.in"
+  },
+  {
+    id: 13, tier: "midtier", emoji: "📊",
+    color: "#60a5fa", colorDim: "rgba(96,165,250,0.15)",
+    name: "DECA — Competitive Events",
+    org: "DECA Inc. (International — chapters in select India schools)",
+    tags: ["global","elite"],
+    prize: "Scholarships + International conference + Recognition",
+    cost: "Chapter membership fee",
+    format: "Role-plays + Case studies + Written projects → State → International",
+    eligibility: "Grades 9–12, through school DECA chapter",
+    team: "Individual or team (event-dependent)",
+    deadline: "Varies by chapter and region",
+    registrationOpen: "September–October 2025",
+    topics: ["Marketing","Finance","Entrepreneurship","Hospitality & Tourism","Business Management","Personal Finance","Stock Market Game"],
+    description: "One of the world's largest student business organizations with 175,000+ members. DECA runs a multi-level competition system — district, state, and International Career Development Conference (ICDC). Events cover marketing, finance, entrepreneurship, hospitality, and management. Participation shows sustained commitment to business education. Check if your school has a DECA chapter or if international enrollment is possible.",
+    url: "https://www.deca.org"
+  },
+  {
+    id: 14, tier: "midtier", emoji: "💼",
+    color: "#2dd4bf", colorDim: "rgba(45,212,191,0.15)",
+    name: "FBLA — Future Business Leaders of America",
+    org: "FBLA-PBL (International — India chapters exist)",
+    tags: ["global","online"],
+    prize: "Scholarships + National conference invites",
+    cost: "Membership fee",
+    format: "Chapter events → District → State → National",
+    eligibility: "Grades 9–12, through school chapter",
+    team: "Individual or team (varies by event)",
+    deadline: "Varies by chapter",
+    registrationOpen: "September 2025",
+    topics: ["Entrepreneurship","Business Communication","Finance","Marketing","Economics","Digital Literacy","Public Speaking"],
+    description: "America's largest student business org with international chapters including in India. FBLA runs year-round competitive events in business, finance, and entrepreneurship. A great way to build sustained business credentials at school level before aiming for bigger competitions. Check fbla.org for India chapter availability.",
+    url: "https://www.fbla.org"
+  },
+  {
+    id: 15, tier: "entry", emoji: "🌱",
+    color: "#4ade80", colorDim: "rgba(74,222,128,0.15)",
+    name: "Youth Ideathon / School Youth Ideathon (SYI)",
+    org: "ThinkStartup + CBSE + Niti Aayog AIM + MEPSC",
+    tags: ["india","online","free","entry"],
+    prize: "National recognition + Certificates",
+    cost: "Nominal fee (₹50 approx)",
+    format: "Idea submission → Evaluation → National recognition",
+    eligibility: "Classes 8–12 (Senior), all Indian schools — CBSE, State, International",
+    team: "Individual or teams of up to 5 from the same school",
+    deadline: "Annual — check youthideathon.in for 2026 dates",
+    registrationOpen: "Typically July–August",
+    topics: ["Any social/economic/environmental problem","Innovation","STEM ideas","Community impact","Business model basics"],
+    description: "India's largest school entrepreneurship festival, officially backed by CBSE, Niti Aayog's AIM, and MEPSC. Open to all Indian schools — CBSE, State, and International boards. Students submit innovation ideas individually or in teams of up to 5. This is the ideal first competition for a Grade 9 student in India — low barrier, nationally recognized, CBSE-affiliated, and a great credential to build on. Past 4 editions have seen thousands of students participate.",
+    url: "https://youthideathon.in"
+  },
+  {
+    id: 16, tier: "entry", emoji: "🌐",
+    color: "#a78bfa", colorDim: "rgba(167,139,250,0.15)",
+    name: "NFTE World Series of Innovation (WSI)",
+    org: "Network for Teaching Entrepreneurship (NFTE)",
+    tags: ["global","online","free","entry"],
+    prize: "$1,000+ cash prizes",
+    cost: "Free",
+    format: "Short concept/slide deck submission → Winner announcement",
+    eligibility: "Ages 13–24, worldwide — individual or team of up to 4",
+    team: "1–4 students",
+    deadline: "Impact League: December 9, 2025 | Imagination League: December 12, 2025",
+    registrationOpen: "September 9, 2025",
+    topics: ["Climate Action","Food Security","Clean Energy","Poverty Reduction","Gender Equality","Quality Education","SDG-linked innovation"],
+    description: "A very accessible global competition — no long business plan required, just a brief concept summary or slide deck. Choose a UN Sustainable Development Goal theme, develop your innovative solution, and submit online. NFTE provides optional workshops, webinars, and Innovation Labs throughout the fall to help you develop your idea. A great first international competition for Grade 9 students that teaches structured innovation thinking.",
+    url: "https://nfte.com/compete/"
+  },
+  {
+    id: 17, tier: "entry", emoji: "🚀",
+    color: "#ff6b35", colorDim: "rgba(255,107,53,0.15)",
+    name: "Global Entrepreneurship Olympiad",
+    org: "ThinkStartup + Global Knowledge Foundation",
+    tags: ["india","online","entry"],
+    prize: "Medals + Certificates + Rankings",
+    cost: "Nominal fee",
+    format: "Written exam + Project submission",
+    eligibility: "Classes 6–12, India",
+    team: "Individual",
+    deadline: "Annual — check thinkstartup.in",
+    registrationOpen: "Typically September–October",
+    topics: ["Entrepreneurial Mindset","Business Fundamentals","Problem-Solving","Market Thinking","Innovation Theory","Case Studies"],
+    description: "An Olympiad-style test of entrepreneurial aptitude for Indian school students. Covers entrepreneurial mindset, business basics, and real-world case studies. Good for building foundational knowledge and an initial credential before attempting the bigger competitions. Run by ThinkStartup in association with the Global Knowledge Foundation. Recognizes merit in classes 6–12.",
+    url: "https://thinkstartup.in/competitions/"
+  },
+  {
+    id: 18, tier: "entry", emoji: "🎤",
+    color: "#f472b6", colorDim: "rgba(244,114,182,0.15)",
+    name: "Seton Hall Pirates Pitch Competition",
+    org: "Seton Hall University Center of Innovation & Entrepreneurship, USA",
+    tags: ["global","online","free","entry","cash"],
+    prize: "1st: $2,500 cash + $10,000 university scholarship",
+    cost: "Free",
+    format: "350-word written pitch → Virtual finals pitch to judges",
+    eligibility: "Grades 10–12, minimum 3.0 GPA, individual",
+    team: "Individual only",
+    deadline: "Typically October–November (check August 2026 for next cycle)",
+    registrationOpen: "August 2026 (next cycle)",
+    topics: ["Startup idea (any sector)","Entrepreneurship basics","Innovation","Business model","Social impact"],
+    description: "Hosted by Seton Hall University (USA), this is one of the few competitions where a high school student can win real cash as an individual. Submit your startup idea in 350 words or less. Finalists pitch live virtually to a panel of judges. 1st place wins $2,500 cash and a $10,000 scholarship to Seton Hall. 10 finalists are selected globally. A great practice pitch competition to test your idea before bigger stages. Note: individual only, and Grade 10+ required.",
+    url: "https://www.shu.edu/pirates-pitch"
+  },
+  {
+    id: 19, tier: "entry", emoji: "💬",
+    color: "#2dd4bf", colorDim: "rgba(45,212,191,0.15)",
+    name: "TED Ideas Competition (via Immerse Education)",
+    org: "Immerse Education + TED",
+    tags: ["global","online","free","entry"],
+    prize: "Scholarships to Oxford / Cambridge summer programs",
+    cost: "Free",
+    format: "1-minute video submission",
+    eligibility: "Grades 4–12 (ages 9–18), worldwide",
+    team: "Individual",
+    deadline: "Rolling — check immerse.education",
+    registrationOpen: "Year-round",
+    topics: ["Any idea that could change the world","Innovation","Communication","Leadership","Technology","Social Change"],
+    description: "Not a traditional business plan competition — students submit a 1-minute video on 'the one idea they'd want the world to hear'. Focuses on communication, storytelling, and innovative thinking — core skills for entrepreneurship. Winners receive scholarships to Immerse Education programs at Oxford and Cambridge. An excellent first international credential and a great way to build presentation confidence before bigger pitch competitions.",
+    url: "https://www.immerse.education"
+  }
+];
+
+const tierOrder = { elite: 0, midtier: 1, entry: 2 };
+let activeFilter = "all";
+let searchQuery = "";
+let sortBy = "tier";
+let expandedIds = new Set();
+
+function getFiltered() {
+  let filtered = competitions;
+  if (activeFilter !== "all") {
+    if (["elite","midtier","entry"].includes(activeFilter)) {
+      filtered = filtered.filter(c => c.tier === activeFilter);
+    } else {
+      filtered = filtered.filter(c => c.tags.includes(activeFilter));
+    }
+  }
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    filtered = filtered.filter(c =>
+      c.name.toLowerCase().includes(q) ||
+      c.org.toLowerCase().includes(q) ||
+      c.topics.some(t => t.toLowerCase().includes(q)) ||
+      c.description.toLowerCase().includes(q)
+    );
+  }
+  filtered = [...filtered].sort((a, b) => {
+    if (sortBy === "tier") return tierOrder[a.tier] - tierOrder[b.tier];
+    if (sortBy === "az") return a.name.localeCompare(b.name);
+    if (sortBy === "prize") {
+      const prizeScore = s => s.includes("million") ? 3 : s.includes("$") || s.includes("₹") ? 2 : 1;
+      return prizeScore(b.prize) - prizeScore(a.prize);
+    }
+    return 0;
+  });
+  return filtered;
+}
+
+function updateCounts() {
+  const filterKeys = ["all","india","global","online","free","hackathon","elite","midtier","entry"];
+  filterKeys.forEach(f => {
+    let count;
+    if (f === "all") count = competitions.length;
+    else if (["elite","midtier","entry"].includes(f)) count = competitions.filter(c => c.tier === f).length;
+    else count = competitions.filter(c => c.tags.includes(f)).length;
+    const el = document.getElementById("cnt-" + f);
+    if (el) el.textContent = count;
+  });
+}
+
+function tierMeta(tier) {
+  if (tier === "elite") return { label: "Elite & Highly Prestigious", desc: "Global recognition, college-defining credentials", col: "#ffb347" };
+  if (tier === "midtier") return { label: "Strong Mid-Tier", desc: "Real experience, solid credentials", col: "#60a5fa" };
+  return { label: "Entry-Level & Beginner-Friendly", desc: "Low barrier — ideal starting points for Grade 9", col: "#4ade80" };
+}
+
+function tagHTML(tag) {
+  const map = {
+    global: ['tag-global','Global'],
+    india: ['tag-india','🇮🇳 India'],
+    online: ['tag-online','Online'],
+    elite: ['tag-elite','Elite'],
+    cash: ['tag-cash','Cash Prize'],
+    free: ['tag-free','Free'],
+    hackathon: ['tag-hackathon','Hackathon'],
+    entry: ['tag-online','Beginner-ok']
+  };
+  if (!map[tag]) return '';
+  return `<span class="tag ${map[tag][0]}">${map[tag][1]}</span>`;
+}
+
+function render() {
+  const filtered = getFiltered();
+  const list = document.getElementById("comp-list");
+  const countEl = document.getElementById("results-count");
+  countEl.innerHTML = `Showing <b>${filtered.length}</b> of <b>${competitions.length}</b> competitions`;
+
+  if (!filtered.length) {
+    list.innerHTML = `<div class="empty"><div class="empty-icon">🔭</div><div class="empty-title">No competitions found</div><div>Try a different filter or search term</div></div>`;
+    return;
+  }
+
+  let html = '';
+  const byTier = { elite: [], midtier: [], entry: [] };
+  filtered.forEach(c => byTier[c.tier].push(c));
+
+  ["elite","midtier","entry"].forEach(tier => {
+    if (!byTier[tier].length) return;
+    const tm = tierMeta(tier);
+    html += `<div class="tier-divider">
+      <div class="tier-pip" style="background:${tm.col}"></div>
+      <div><div class="tier-label" style="color:${tm.col}">${tm.label}</div><div class="tier-desc">${tm.desc}</div></div>
+      <div class="tier-line"></div>
+    </div>`;
+
+    byTier[tier].forEach((c, i) => {
+      const expanded = expandedIds.has(c.id);
+      const tags = c.tags.map(tagHTML).join('');
+      const topics = c.topics.map(t => `<span class="topic-chip">${t}</span>`).join('');
+
+      let deadlineClass = "normal";
+      const dl = c.deadline.toLowerCase();
+      if (dl.includes("may 31") || dl.includes("march") || dl.includes("closed")) deadlineClass = "urgent";
+      else if (dl.includes("open") || dl.includes("rolling")) deadlineClass = "open";
+
+      html += `<div class="comp-card fade-in ${expanded ? 'expanded' : ''}" id="card-${c.id}" style="animation-delay:${i*0.04}s" onclick="toggle(${c.id})">
+        <div class="card-header">
+          <div class="card-icon" style="background:${c.colorDim};color:${c.color}">${c.emoji}</div>
+          <div class="card-main">
+            <div class="card-name">${c.name}</div>
+            <div class="card-org">${c.org}</div>
+            <div class="card-tags">${tags}</div>
+          </div>
+          <div class="card-right">
+            <div class="prize-pill">🏅 ${c.prize}</div>
+            <div class="expand-btn">›</div>
+          </div>
+        </div>
+
+        <div class="quick-metrics">
+          <div class="metric"><div class="metric-label">Team</div><div class="metric-value">${c.team}</div></div>
+          <div class="metric"><div class="metric-label">Cost</div><div class="metric-value">${c.cost}</div></div>
+          <div class="metric"><div class="metric-label">Format</div><div class="metric-value">${c.format.split('→')[0].trim()}</div></div>
+          <div class="metric"><div class="metric-label">Eligibility</div><div class="metric-value">${c.eligibility.split(',')[0]}</div></div>
+        </div>
+
+        <div class="card-detail">
+          <div class="detail-desc">${c.description}</div>
+
+          <div class="deadline-bar">
+            <div>
+              <div class="deadline-label">Registration Open</div>
+              <div class="deadline-value open">${c.registrationOpen}</div>
+            </div>
+            <div>
+              <div class="deadline-label">Deadline</div>
+              <div class="deadline-value ${deadlineClass}">${c.deadline}</div>
+            </div>
+            <div>
+              <div class="deadline-label">Format</div>
+              <div class="deadline-value" style="color:var(--muted)">${c.format}</div>
+            </div>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-item-label">Eligibility</div>
+              <div class="detail-item-value highlight">${c.eligibility}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item-label">Team Size</div>
+              <div class="detail-item-value blue">${c.team}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item-label">Prize / Award</div>
+              <div class="detail-item-value green">${c.prize}</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-item-label">Entry Cost</div>
+              <div class="detail-item-value pink">${c.cost}</div>
+            </div>
+          </div>
+
+          <div class="topics-label">Competition Topics & Themes</div>
+          <div class="topics-wrap">${topics}</div>
+
+          <a class="visit-link" href="${c.url}" target="_blank" onclick="event.stopPropagation()">Visit Official Website ↗</a>
+          <a class="visit-link-ghost" href="${c.url}" target="_blank" onclick="event.stopPropagation()">Copy Link</a>
+        </div>
+      </div>`;
+    });
+  });
+
+  list.innerHTML = html;
+}
+
+function toggle(id) {
+  if (expandedIds.has(id)) expandedIds.delete(id);
+  else { expandedIds.clear(); expandedIds.add(id); }
+  render();
+  if (expandedIds.has(id)) {
+    setTimeout(() => {
+      const el = document.getElementById("card-"+id);
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+}
+
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', e => {
+    e.stopPropagation();
+    activeFilter = btn.dataset.filter;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    expandedIds.clear();
+    render();
+  });
+});
+
+document.getElementById('search').addEventListener('input', e => {
+  searchQuery = e.target.value;
+  expandedIds.clear();
+  render();
+});
+
+document.getElementById('sort-by').addEventListener('change', e => {
+  sortBy = e.target.value;
+  render();
+});
+
+updateCounts();
+render();
+</script>
+</body>
+</html>
